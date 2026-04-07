@@ -500,11 +500,11 @@ function startGame() {
 function getLevelConfig() {
   const l = state.level;
   return {
-    spawnRate: Math.max(400, 1400 - l * 80),         // ms between spawns
-    speed: 0.04 + l * 0.012,                          // fraction of screen per second
-    maxBubbles: Math.min(12, 5 + l),
+    spawnRate: Math.max(600, 2200 - l * 100),         // much slower spawn
+    speed: 0.08 + (l-1) * 0.015,
+    maxBubbles: Math.min(10, 3 + l),
     specialChance: Math.min(0.18, 0.06 + l * 0.015),
-    bombChance: Math.min(0.12, 0.02 + l * 0.01),
+    bombChance: Math.min(0.10, 0.01 + l * 0.008),
     scoreForNext: 10 + l * 8,
   };
 }
@@ -525,12 +525,12 @@ function spawnBubble() {
   if(r < cfg.bombChance) type = 'bomb';
   else if(r < cfg.bombChance + cfg.specialChance) type = 'special';
 
-  const size = type === 'special' ? 60 + Math.random()*20
-             : type === 'bomb' ? 55 + Math.random()*15
-             : 45 + Math.random() * 35;
+  const size = type === 'special' ? 80 + Math.random()*20
+             : type === 'bomb' ? 72 + Math.random()*15
+             : 65 + Math.random() * 30;
 
   const x = size/2 + Math.random() * (W() - size);
-  const speed = (cfg.speed + Math.random() * 0.02) * H();
+  const speed = cfg.speed + Math.random() * 0.03;
   const colorObj = BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)];
 
   const el = document.createElement('div');
